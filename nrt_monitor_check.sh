@@ -58,20 +58,21 @@ bad() {
 echo "site ${NRT_SITE}, clone ${ROOT}, profile ${PROFILE}"
 
 if [ "${EXTRACT_ONLY}" = 1 ]; then
-    if [ -n "${NRT_AQUA_SIF:-}" ] && [ -f "${NRT_AQUA_SIF}" ]; then
-        ok "AQUA container ${NRT_AQUA_SIF}"
+    if [ -n "${NRT_SIF:-}" ] && [ -f "${NRT_SIF}" ]; then
+        ok "container ${NRT_SIF}"
     else
-        bad "AQUA container '${NRT_AQUA_SIF:-}' not found; set NRT_AQUA_SIF"
+        bad "container '${NRT_SIF:-}' not found; set NRT_SIF"
     fi
     [ -n "${NRT_CONTAINER_MODULE:-}" ] && module load "${NRT_CONTAINER_MODULE}" >/dev/null 2>&1
     if command -v "${NRT_CONTAINER_RUNTIME:-singularity}" >/dev/null 2>&1; then
         ok "${NRT_CONTAINER_RUNTIME:-singularity} available"
         if [ "${FAILED}" = 0 ] && SINGULARITYENV_PYTHONPATH=${ROOT}/src APPTAINERENV_PYTHONPATH=${ROOT}/src \
-            "${NRT_CONTAINER_RUNTIME:-singularity}" exec -B "${NRT_CONTAINER_BIND:-/gpfs}" "${NRT_AQUA_SIF}" \
-            python -c "import storyline_monitor.extract" >/dev/null 2>&1; then
-            ok "the extractor imports inside the container"
+            "${NRT_CONTAINER_RUNTIME:-singularity}" exec -B "${NRT_CONTAINER_BIND:-/gpfs}" "${NRT_SIF}" \
+            sh -c 'command -v fdb-read && python -c "import storyline_monitor.extract, eccodes, scipy.spatial"' \
+            >/dev/null 2>&1; then
+            ok "the container has fdb-read, ecCodes and scipy, and the extractor imports"
         else
-            bad "storyline_monitor.extract does not import inside the container"
+            bad "the container lacks fdb-read, eccodes or scipy, or storyline_monitor.extract does not import"
         fi
     else
         bad "no ${NRT_CONTAINER_RUNTIME:-singularity} on PATH"
