@@ -1,7 +1,9 @@
 # Deployment
 
 Two clones: one on the analysis site, next to ERA5, and one on the FDB host, which only runs the
-extractor inside the AQUA container.
+extractor inside a container. `NRT_SIF` names it: any image with `fdb-read`, ecCodes, numpy, scipy and
+xarray, such as the AQUA container (`<containers>/aqua/aqua_<version>.sif`). The GSV containers the workflow
+runs its FDB jobs in have no scipy. `./nrt_monitor_check.sh --extract-only` checks that it has all of them.
 
 | Role | Site | Path | Setup |
 |---|---|---|---|

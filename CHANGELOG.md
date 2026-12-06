@@ -11,6 +11,8 @@
   `nrt_monitor_check.sh`.
 - An event enters the catalog only once no shorter run can still join it; ids of events that coincide get a
   suffix; days missed since the last analysis are analyzed in weekly steps (`run --since`).
+- The extract container is set by `NRT_SIF` (was `NRT_AQUA_SIF`): any image with `fdb-read`, ecCodes and scipy;
+  `nrt_monitor_check.sh --extract-only` checks for all three.
 - Cards wait for the ten days after their event; bulletins read runs without `cdd` and cover whole months of
   the record only.
 - ERA5 days record `era5_stream` (ERA5, ERA5T or CDS) and are never rewritten.

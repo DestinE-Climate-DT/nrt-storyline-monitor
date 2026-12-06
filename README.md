@@ -34,7 +34,7 @@ Not there yet:
                               |
                        nrt_monitor.sh  ------------------- analysis site (ERA5 pool, or the CDS)
                               |  ssh, bash -s
-                   nrt_monitor_extract.sh  --------------- FDB host, in the AQUA container
+                   nrt_monitor_extract.sh  --------------- FDB host, in a container with fdb-read
                               |  rsync back
        extract/<climate>/r<member>/YYYY/YYYYMMDD.nc   (contract v1, validated)
                               |
