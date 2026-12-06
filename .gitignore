@@ -1,0 +1,49 @@
+# Environment
+.pixi/
+.pixi.broken-*/
+.pixi-cache/
+.pixi-home/
+pixi.lock
+
+# Local configuration and credentials
+nrt_monitor.conf
+experiments.yml
+.cdsapirc
+.netrc
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*token*
+*secret*
+*credential*
+
+# Data, products and logs
+work/
+work-*/
+era5-cache/
+*.nc
+*.grib
+*.grib2
+*.grb
+*.npz
+*.zarr/
+*.sif
+*.log
+logs/
+/tmp/
+
+# Local inputs and notes
+backtest*.csv
+events*.csv
+notes/
+scratch/
+*.local.*
+
+# Editors
+.vscode/
+.idea/

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Mock rsync: copy the source tree into the destination with any `host:` prefix removed.
+[ -z "${MOCK_RSYNC_RC:-}" ] || exit "${MOCK_RSYNC_RC}"
+src=${*: -2:1}
+dest=${!#}
+mkdir -p "${dest}" && cp -R "${src#*:}". "${dest}"

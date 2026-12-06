@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Mock pixi: the hook puts the env in MOCK_ENV on PATH; run uses it the same way.
+case $1 in
+shell-hook)
+    [ -z "${MOCK_BAD_HOOK:-}" ] || echo 'export ('
+    echo "export PATH='${MOCK_ENV}/bin':\"\${PATH}\""
+    ;;
+run)
+    shift 3
+    PATH=${MOCK_ENV}/bin:${PATH} exec "$@"
+    ;;
+esac

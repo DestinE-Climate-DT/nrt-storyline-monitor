@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it using these metadata.
+type: software
+title: nrt-storyline-monitor
+abstract: Daily extreme-event monitor of the Destination Earth Climate Digital Twin (Climate DT) near-real-time IFS-FESOM storylines; detect, list, compare.
+license: Apache-2.0
+keywords:
+  - ERA5
+  - IFS-FESOM
+  - extreme events
+  - Near Real Time (NRT) Storylines
+  - Destination Earth
+  - Climate DT
+  - event attribution
+version: 0.1.0.dev0
+repository-code: https://github.com/DestinE-Climate-DT/nrt-storyline-monitor
+authors:
+  - given-names: Muhammad
+    family-names: Shafeeque
+    affiliation: Alfred Wegener Institute, Helmholtz Centre for Polar and Marine Research
+    orcid: https://orcid.org/0000-0002-2152-6672
+  - given-names: Miguel
+    family-names: Andrés-Martínez
+    affiliation: Alfred Wegener Institute, Helmholtz Centre for Polar and Marine Research
+    orcid: https://orcid.org/0000-0002-1525-5546

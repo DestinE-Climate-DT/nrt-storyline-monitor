@@ -1,0 +1,64 @@
+# Regional definitions from the peer-reviewed literature, laid over the base definitions on the named regions.
+# Each value is taken from the cited study's methods; `note` says where our variables or reference differ.
+# A profile's own `regions:` entry for the same region and kind wins over these. Sources and citation counts:
+# docs/regional-references.md.
+- regions: ["country:India"]
+  heat: {trigger_pct: 90, min_days: 3, months: [4, 5, 6]}
+  source: "Rohini et al. 2016, Sci. Rep. 6, 26153, doi:10.1038/srep26153"
+  note: "Tmax above its calendar-day 90th percentile on 3 consecutive days, April-June; theirs a 5-day window."
+
+- regions: ["country:Australia"]
+  heat: {trigger_pct: 90, min_days: 3, months: [11, 12, 1, 2, 3]}
+  source: "Perkins-Kirkpatrick and Lewis 2020, Nat. Commun. 11, 3357, doi:10.1038/s41467-020-16970-7"
+  note: "CTX90pct: Tmax above its calendar-day 90th percentile (15-day window, 1961-1990) on at least 3 days,
+    extended summer November-March in the Southern Hemisphere."
+
+- regions: ["prudence:BI", "prudence:IP", "prudence:FR", "prudence:ME", "prudence:SC", "prudence:AL",
+            "prudence:MD", "prudence:EA"]
+  heat: {trigger_pct: 90, min_days: 3}
+  source: "Russo et al. 2015, Environ. Res. Lett. 10, 124003, doi:10.1088/1748-9326/10/12/124003"
+  note: "At least 3 consecutive days with Tmax above its calendar-day 90th percentile (31-day window,
+    1981-2010), across Europe; laid here on the PRUDENCE regions."
+
+- regions: ["prudence:BI", "prudence:IP", "prudence:FR", "prudence:ME", "prudence:SC", "prudence:AL",
+            "prudence:MD", "prudence:EA"]
+  cold: {trigger_pct: 10, both: 1, min_days: 3, months: [10, 11, 12, 1, 2, 3]}
+  source: "Lavaysse et al. 2018, Nat. Hazards Earth Syst. Sci. 18, 91-104, doi:10.5194/nhess-18-91-2018"
+  note: "Tmax and Tmin both below quantile 0.1 on at least 3 days, October-March; theirs an 11-day window and
+    events 1 day apart pooled, which is not applied here."
+
+- regions: ["country:China"]
+  heat: {trigger_pct: 90, min_days: 4, months: [5, 6, 7, 8, 9]}
+  source: "Wang et al. 2017, J. Geophys. Res. Atmos. 122, 10679-10699, doi:10.1002/2017JD027180"
+  note: "Relative heat wave (RHW): Tmax above its calendar-day 90th percentile (centered 21-day window, 1959-2013)
+    on at least 4 days, May-September. They judge the China Meteorological Administration's 35 degC (3 days)
+    unfit nationwide; it stays available as min_tmax_c: 35. Chen and Li 2017 (Sci. Rep. 7, 45619) use 3 days,
+    June-August."
+
+- regions: ["ar6:SEA"]
+  heat: {trigger_pct: 90, min_days: 3}
+  source: "Dong et al. 2021, Earth's Future 9, e2021EF001992, doi:10.1029/2021EF001992"
+  note: "Tmax above its calendar-day 90th percentile (centered 15-day window, 1981-2010) on at least 3
+    consecutive days, per grid cell."
+
+- regions: ["ar6:SAH", "ar6:WAF", "ar6:CAF", "ar6:NEAF", "ar6:SEAF", "ar6:WSAF", "ar6:ESAF", "ar6:MDG"]
+  heat: {trigger_pct: 90, min_days: 3}
+  source: "Ceccherini et al. 2017, Nat. Hazards Earth Syst. Sci. 17, 115-125, doi:10.5194/nhess-17-115-2017"
+  note: "Tmax above its daily 90th percentile (31-day window, 1981-2010) on at least 3 days (after Russo et al. 2014)."
+
+- regions: ["ar6:NWS", "ar6:NSA", "ar6:SAM", "ar6:NES", "ar6:SWS", "ar6:SES", "ar6:SSA"]
+  heat: {trigger_pct: 90, min_days: 3}
+  cold: {trigger_pct: 10, min_days: 3}
+  source: "Ceccherini et al. 2016, Nat. Hazards Earth Syst. Sci. 16, 821-831, doi:10.5194/nhess-16-821-2016"
+  note: "Daily 90th (10th) percentile, 31-day window, 1981-2010, at least 3 days; cold waves here on Tmin."
+
+- regions: ["country:Argentina", "country:Bolivia", "country:Brazil", "country:Paraguay", "country:Peru"]
+  cold: {trigger_pct: 10, both: 1, min_days: 3, months: [6, 7, 8]}
+  source: "Marengo et al. 2023, Clim. Dyn. 61, 2599-2621, doi:10.1007/s00382-023-06701-1"
+  note: "Tmin and Tmax both below the calendar-day 10th percentile (1981-2010) on at least 3 days, June-August."
+
+- regions: ["country:United States of America"]
+  heat: {trigger_pct: 90, min_days: 3, months: [5, 6, 7, 8, 9]}
+  source: "Perkins-Kirkpatrick and Lewis 2020, Nat. Commun. 11, 3357, doi:10.1038/s41467-020-16970-7"
+  note: "CTX90pct: Tmax above its calendar-day 90th percentile (15-day window, 1961-1990) on at least 3 days,
+    extended summer May-September in the Northern Hemisphere."

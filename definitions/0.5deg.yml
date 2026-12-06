@@ -1,0 +1,4 @@
+# The Storyline Viewer's grid; the model at nside 128 (about 50 km).
+extends: base
+grid: 0.5                     # degrees, CDO r720x360
+model_resolution: standard     # FDB resolution key of the storylines

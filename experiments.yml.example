@@ -1,0 +1,23 @@
+# The three storyline experiments this deployment follows. Copy to experiments.yml (untracked) and fill in.
+# fdb_keys are the archive keys shared by all three; each climate adds experiment and expver.
+fdb_keys: class=d1,dataset=climate-dt,activity=story-nudging,generation=2,model=ifs-fesom,stream=clte,type=fc
+members: [1, 2, 3, 4, 5]
+climates:
+  hist:
+    expid: t0zz                 # labels only
+    experiment: hist
+    expver: "0001"
+    fdb_home: /path/to/fdb      # FDB_HOME on the FDB host
+    cdd_dir: ""                 # energy indicators of the run: <HPCROOTDIR>/output/energy_indicators/<start date>
+  cont:
+    expid: t0zy
+    experiment: cont
+    expver: "0001"
+    fdb_home: /path/to/fdb
+    cdd_dir: ""
+  p2k:
+    expid: t0zx
+    experiment: Tplus2.0K
+    expver: "0001"
+    fdb_home: /path/to/fdb
+    cdd_dir: ""

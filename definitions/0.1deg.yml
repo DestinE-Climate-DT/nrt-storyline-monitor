@@ -1,0 +1,5 @@
+# Kilometer scale: the model at nside 512 (about 12 km) near its own spacing. ERA5 (about 31 km) is regridded,
+# so the observed side carries no detail finer than 0.25 degree. Global daily detection here needs a compute node.
+extends: base
+grid: 0.1                      # degrees, CDO r3600x1800
+model_resolution: high         # FDB resolution key of the storylines

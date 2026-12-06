@@ -1,0 +1,4 @@
+# Quick look: the model at HEALPix nside 128 (about 50 km), boxed to 1 degree.
+extends: base
+grid: 1.0                     # degrees, CDO r360x180
+model_resolution: standard     # FDB resolution key of the storylines

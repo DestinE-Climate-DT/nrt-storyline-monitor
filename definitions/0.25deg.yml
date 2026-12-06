@@ -1,0 +1,4 @@
+# Operations: ERA5's own grid; the model at nside 512 (about 12 km).
+extends: base
+grid: 0.25                     # degrees, CDO r1440x720
+model_resolution: high         # FDB resolution key of the storylines

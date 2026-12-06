@@ -1,0 +1,31 @@
+# shellcheck shell=bash
+# shellcheck disable=SC2034
+# The Storyline Monitor on this clone. Copied to nrt_monitor.conf by nrt_monitor_setup.sh; never tracked.
+
+# sites/<name>.conf: levante, lumi or mn5.
+NRT_SITE=levante
+# Grid profile in definitions/: 1deg, 0.5deg, 0.25deg or 0.1deg.
+NRT_PROFILE=0.25deg
+# First day of the record; nothing before it is extracted or analyzed.
+NRT_RECORD_START=
+# The three storylines; see experiments.yml.example.
+NRT_EXPERIMENTS=
+# Where extracts, ERA5 days, the reference and the products go. Default: work/ in the clone.
+NRT_MONITOR_WORK=
+# Most days extracted per climate in one run, so a backlog is caught up over several ticks.
+NRT_MAX_DAYS_PER_RUN=7
+
+# Model source: fdb-ssh (extract on NRT_FDB_HOST, pull back) or fdb-local (this machine holds the FDB).
+NRT_MONITOR_SOURCE=fdb-ssh
+# fdb-ssh only: the FDB host, a clone of this repo on it, and the extract directory there.
+NRT_FDB_HOST=
+NRT_FDB_CLONE=
+NRT_FDB_WORK=
+
+# ERA5 source: pool (a local ERA5 archive, DKRZ layout) or cds (downloads, needs ~/.cdsapirc; docs/deployment.md).
+# Empty: the site's choice.
+NRT_ERA5_SOURCE=
+NRT_ERA5_POOL=
+# cds only: the download cache (default era5-cache/ in the clone), and 0 to drop a day's downloads once used.
+NRT_ERA5_DIR=
+NRT_ERA5_KEEP=1

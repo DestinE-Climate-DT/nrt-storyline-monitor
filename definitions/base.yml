@@ -1,0 +1,40 @@
+# Event definitions shared by every grid profile. A change to any value is a new version: bump `version`, and
+# products name the profile and version they used.
+version: 2
+reference:
+  years: [1991, 2020]           # ERA5, year-round, Feb 29 read as Feb 28
+  half_window_pct: 7            # days either side of each calendar day, for percentiles
+  half_window_mean: 15          # days either side, for means
+  band_cells: 43200             # cells per latitude band of the build (memory scales with it)
+# Heat and cold: CTX90pct (Perkins-Kirkpatrick and Lewis 2020), year-round; cold mirrors it on Tmin.
+heat: {trigger_pct: 90, magnitude_pct: 90, min_days: 3, min_abs_lat: 0}
+cold: {trigger_pct: 10, magnitude_pct: 10, min_days: 3, min_abs_lat: 0}
+rain: {wet_pct: 99, wet_day_mm: 1.0, min_mm: 10.0, min_days: 1}       # days of the joined event, not per cell
+dry: {wet_day_mm: 1.0, trigger_pct: 95, min_days: 10, min_abs_lat: 0}   # dry-day run longer than its 95th percentile
+drought: {pct: 10, window_days: 90, fraction: 0.5}        # soil moisture under its 10th percentile on half the days
+cyclone: {pslmin_hpa: 995, abs_lat: [5, 35], min_days: 3}
+land: {min_lat: -60}
+lookback_days: {heat: 60, cold: 60, rain: 30, dry: 240, cyclone: 45, drought: 400}   # detected again behind the newest day
+lists:
+  strongest: {n: {heat: 10, cold: 10, rain: 10, dry: 5, drought: 5, cyclone: 10}}
+  regional: {n_per_region: 1}                 # strongest of each kind in each AR6 land region
+  featured: {n: {heat: 2, cold: 1, rain: 2, dry: 1, drought: 1, cyclone: 2}}   # zoomed to `zoom.grid`
+zoom:
+  grid: 0.1                     # degrees, featured events only
+  margin_deg: 3                 # around the event's footprint
+  pad_days: 2                   # before the start and after the end
+  max_days: 31                  # longest window, centered on the peak
+# Every threshold is per grid cell. `regions:` overrides a kind's values on the regions of a layer, the later
+# layer winning: koppen, monsoon, giorgi, srex, ar6, prudence, basin, country, then `shapes:` (docs/definitions.md).
+layers:
+  monsoon: {range_mm_day: 2.0, summer_frac: 0.55}   # Wang and Ding (2008)
+  summary: [ar6, koppen, monsoon, basin, country]   # regions in reference/thresholds_<profile>_regions.csv
+published: [published]          # regional definitions from the literature (definitions/published.yml); [] for none
+shapes: {}
+#  warning_regions: {path: shapes/warning_regions.geojson, field: name}
+regions: {}
+#  "koppen:BW": {heat: {min_days: 4}}
+#  "ar6:WCE": {cold: {min_days: 4}}
+#  "basin:NI": {cyclone: {pslmin_hpa: 1000}}
+#  "country:India": {heat: {min_tmax_c: 40}}
+#  "warning_regions:North": {rain: {min_mm: 20}}
